@@ -399,6 +399,11 @@ resource "aws_lambda_function_event_invoke_config" "processor" {
   maximum_retry_attempts = 0
 }
 
+resource "aws_lambda_function_event_invoke_config" "loader" {
+  function_name          = aws_lambda_function.loader.function_name
+  maximum_retry_attempts = 0
+}
+
 resource "aws_s3_bucket_notification" "source" {
   bucket = var.source_bucket_name
 

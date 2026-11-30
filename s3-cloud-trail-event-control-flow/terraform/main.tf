@@ -168,6 +168,10 @@ resource "aws_cloudwatch_event_target" "destination_loader" {
   target_id = "DestinationLoader"
   arn       = module.lambda.loader_lambda_arn
 
+  retry_policy {
+    maximum_retry_attempts = 0
+  }
+
   depends_on = [aws_lambda_permission.destination_eventbridge_invokes_loader]
 }
 
