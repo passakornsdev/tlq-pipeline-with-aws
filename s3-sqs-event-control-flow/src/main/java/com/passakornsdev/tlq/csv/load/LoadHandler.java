@@ -94,7 +94,7 @@ public class LoadHandler implements RequestHandler<SQSEvent, Void> {
             throw new IllegalStateException("SAAF startTime is unavailable");
         }
         for (SQSEvent.SQSMessage message : event.getRecords()) {
-            Long sqsSentAtMillis = optionalMessageAttribute(message, "sqsSentAtMs");
+            Long sqsSentAtMillis = optionalSqsAttribute(message, "SentTimestamp");
             if (sqsSentAtMillis == null) {
                 inspector.addAttribute("sqsLatencyMs", null);
                 context.getLogger().log(
@@ -180,15 +180,15 @@ public class LoadHandler implements RequestHandler<SQSEvent, Void> {
         return attribute.getStringValue();
     }
 
-    private Long optionalMessageAttribute(SQSEvent.SQSMessage message, String name) {
-        var attribute = message.getMessageAttributes().get(name);
-        if (attribute == null || attribute.getStringValue() == null || attribute.getStringValue().isBlank()) {
+    private Long optionalSqsAttribute(SQSEvent.SQSMessage message, String name) {
+        String value = message.getAttributes().get(name);
+        if (value == null || value.isBlank()) {
             return null;
         }
         try {
-            return Long.parseLong(attribute.getStringValue());
+            return Long.parseLong(value);
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("SQS message attribute %s must be a long integer".formatted(name), exception);
+            throw new IllegalArgumentException("SQS attribute %s must be a long integer".formatted(name), exception);
         }
     }
 

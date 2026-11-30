@@ -195,7 +195,6 @@ public class ProcessorHandler implements RequestHandler<ProcessingRequest, Void>
 
         String batchUuid = stableUuid(request, "batch", batchIndex);
         String body = serialize(new SqsBatchMessage(PaymentRecord.headers(), rows));
-        long sqsSentAtMillis = System.currentTimeMillis();
         sqsClient.sendMessage(SendMessageRequest.builder()
             .queueUrl(queueUrl)
             .messageBody(body)
@@ -204,8 +203,7 @@ public class ProcessorHandler implements RequestHandler<ProcessingRequest, Void>
                 "sourceKey", stringAttribute(request.sourceKey()),
                 "batchIndex", stringAttribute(Integer.toString(batchIndex)),
                 "pipelineId", stringAttribute(Long.toString(request.pipelineId())),
-                "batchUuid", stringAttribute(batchUuid),
-                "sqsSentAtMs", stringAttribute(Long.toString(sqsSentAtMillis))
+                "batchUuid", stringAttribute(batchUuid)
             ))
             .build());
         context.getLogger().log(
