@@ -14,6 +14,7 @@ import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import software.amazon.awssdk.core.SdkBytes;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.services.lambda.LambdaClient;
@@ -25,7 +26,7 @@ import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 
 import static com.passakornsdev.tlq.csv.util.CommonValidator.requiredEnvironmentVariable;
 
-public class LoadHandler implements RequestHandler<JsonNode, Void> {
+public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
     private final S3Client s3Client;
     private final LambdaClient lambdaClient;
     private final ObjectMapper objectMapper;
@@ -81,11 +82,11 @@ public class LoadHandler implements RequestHandler<JsonNode, Void> {
     }
 
     @Override
-    public Void handleRequest(JsonNode event, Context context) {
+    public Void handleRequest(Map<String, Object> input, Context context) {
         Inspector inspector = new Inspector();
         Throwable failure = null;
         try {
-            return processRequest(event, context, inspector);
+            return processRequest(objectMapper.valueToTree(input), context, inspector);
         } catch (RuntimeException | Error exception) {
             failure = exception;
             throw exception;
