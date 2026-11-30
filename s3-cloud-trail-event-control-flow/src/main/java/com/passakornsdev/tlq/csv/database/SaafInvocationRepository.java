@@ -47,7 +47,7 @@ public final class SaafInvocationRepository {
                      new_container,
                      runtime,
                      end_time,
-                     s3_latency_ms,
+                     cloud_trail_latency_ms,
                      total_pipeline_time_ms,
                      status,
                      error_class,
@@ -65,7 +65,7 @@ public final class SaafInvocationRepository {
             setNullableInteger(statement, 9, optionalNumber(metrics, "newcontainer"));
             statement.setLong(10, number(metrics, "runtime").longValue());
             setUtcTimestamp(statement, 11, number(metrics, "endTime"));
-            setNullableLong(statement, 12, optionalNumber(metrics, "s3LatencyMs"));
+            setNullableLong(statement, 12, optionalNumber(metrics, "cloudTrailLatencyMs"));
             setNullableLong(statement, 13, optionalNumber(metrics, "totalPipelineTimeMs"));
             statement.setString(14, failure == null ? "SUCCEEDED" : "FAILED");
             if (failure == null) {
@@ -99,7 +99,7 @@ public final class SaafInvocationRepository {
                     new_container BOOLEAN,
                     runtime BIGINT NOT NULL,
                     end_time DATETIME(3) NOT NULL,
-                    s3_latency_ms BIGINT,
+                    cloud_trail_latency_ms BIGINT,
                     total_pipeline_time_ms BIGINT,
                     status VARCHAR(16) NOT NULL,
                     error_class VARCHAR(255),
@@ -109,10 +109,14 @@ public final class SaafInvocationRepository {
                 """);
         }
 
-        ensureColumn(connection, "s3_latency_ms", "BIGINT NULL AFTER end_time");
+        ensureCloudTrailLatencyColumn(connection);
         dropColumnIfPresent(connection, "sqs_latency_ms");
-        ensureColumn(connection, "total_pipeline_time_ms", "BIGINT NULL AFTER s3_latency_ms");
+        ensureColumn(connection, "total_pipeline_time_ms", "BIGINT NULL AFTER cloud_trail_latency_ms");
         ensureStartTimeIndex(connection);
+    }
+
+    private void ensureCloudTrailLatencyColumn(Connection connection) throws SQLException {
+        ensureColumn(connection, "cloud_trail_latency_ms", "BIGINT NULL AFTER end_time");
     }
 
     private void ensureColumn(Connection connection, String columnName, String definition) throws SQLException {

@@ -181,7 +181,7 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
         Inspector inspector
     ) {
         if (event.eventTime() == null) {
-            inspector.addAttribute("s3LatencyMs", null);
+            inspector.addAttribute("cloudTrailLatencyMs", null);
             context.getLogger().log(
                 "CloudTrail event %s has no event time; latency will be stored as NULL.%n"
                     .formatted(context.getAwsRequestId())
@@ -194,7 +194,7 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
             throw new IllegalStateException("SAAF startTime is unavailable");
         }
         inspector.addAttribute(
-            "s3LatencyMs",
+            "cloudTrailLatencyMs",
             startTime.longValue() - event.eventTime().toEpochMilli()
         );
     }
