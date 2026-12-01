@@ -5,7 +5,6 @@
 | s3-csv-batch-processor-processor | 640 | 50 | 30110 | 36075.8200 | 40185 |
 | s3-csv-batch-processor-query | 1024 | 1 | 24349 | 24349.0000 | 24349 |
 
-
 ##### Total Pipeline Execution Time: 501300ms
 
 
@@ -17,11 +16,11 @@ Using x86 on-demand rates in `us-east-2` ([AWS Lambda pricing](https://aws.amazo
 | ---: | ---: | ---: |
 | $0.49775102 | $0.00101040 | $0.49876142 |
 
-### S3 Event and Loader Latency
+### S3 Event and Loader Latency (excluded cold start)
 
 | min\(s3\_latency\_ms\) | avg\(s3\_latency\_ms\) | max\(s3\_latency\_ms\) |
 | :--- | :--- | :--- |
-| 340 | 52976.7206 | 247169 |
+| 376 | 59113.4431 | 437242 |
 
 ### RDS Metrics
 

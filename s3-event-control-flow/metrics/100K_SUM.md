@@ -16,11 +16,11 @@ Using x86 on-demand rates in `us-east-2` ([AWS Lambda pricing](https://aws.amazo
 | ---: | ---: | ---: |
 | $0.00225838 | $0.00002080 | $0.00227918 |
 
-### S3 Event and Loader Latency
+### S3 Event and Loader Latency (excluded cold start)
 
 | min\(s3\_latency\_ms\) | avg\(s3\_latency\_ms\) | max\(s3\_latency\_ms\) |
 | :--- | :--- | :--- |
-| 463 | 1552.1100 | 4927 |
+| 623 | 1066.5000 | 1349 |
 
 
 ### RDS Metrics
