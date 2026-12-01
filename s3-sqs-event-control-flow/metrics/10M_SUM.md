@@ -22,7 +22,7 @@ Estimate uses current configured memory, SAAF average runtime, x86\_64 in us-eas
 
 | min\(sqs\_latency\_ms\) | avg\(sqs\_latency\_ms\) | max\(sqs\_latency\_ms\) |
 | :--- | :--- | :--- |
-| 478 | 338424.9012 | 850721 |
+| 177 | 579680.0903 | 1385302 |
 
 
 ### Database Metrics
