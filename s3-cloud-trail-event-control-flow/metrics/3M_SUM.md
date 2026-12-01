@@ -8,11 +8,11 @@
 
 ##### Total pipeline execution time: 256279ms
 
-### Cloud Trail latency (ms)
+### Cloud Trail latency ms (excluded cold start)
 
 | min\(cloud\_trail\_latency\_ms\) | avg\(cloud\_trail\_latency\_ms\) | max\(cloud\_trail\_latency\_ms\) |
 | :--- | :--- | :--- |
-| 2977 | 24536.6783 | 90859 |
+| 2683 | 380124.8166 | 644729 |
 
 ### RDS Metrics
 

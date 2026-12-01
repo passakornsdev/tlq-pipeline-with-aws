@@ -193,13 +193,10 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
             return;
         }
 
-        Object startTimeMetric = inspector.getAttribute("startTime");
-        if (!(startTimeMetric instanceof Number startTime)) {
-            throw new IllegalStateException("SAAF startTime is unavailable");
-        }
+        long startTime = (long) inspector.getAttribute("startTime");
         inspector.addAttribute(
             "cloudTrailLatencyMs",
-            startTime.longValue() - event.eventTime().toEpochMilli()
+            startTime - event.eventTime().toEpochMilli()
         );
     }
 
