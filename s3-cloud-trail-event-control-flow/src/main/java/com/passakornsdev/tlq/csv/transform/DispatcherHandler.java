@@ -107,12 +107,13 @@ public class DispatcherHandler implements RequestHandler<S3Event, Void> {
             SourceFileInfo sourceFileInfo = inspectSourceObject(bucket, key, versionId);
             int dataLineCount = sourceFileInfo.dataLineCount();
             int batchCount = batchCount(dataLineCount);
-            pipelineInfoRepository.createPipeline(batchCount);
+            long pipelineId = pipelineInfoRepository.createPipeline(batchCount);
             int dispatchedCount = dispatchProcessors(
                 bucket,
                 key,
                 versionId,
                 objectIdentity,
+                pipelineId,
                 sourceFileInfo
             );
             context.getLogger().log(
@@ -126,6 +127,7 @@ public class DispatcherHandler implements RequestHandler<S3Event, Void> {
     private void dropAllTables() {
         try (Connection connection = databaseConfig.openConnection();
              Statement statement = connection.createStatement()) {
+            statement.executeUpdate("DROP TABLE IF EXISTS successful_batches");
             statement.executeUpdate("DROP TABLE IF EXISTS pipeline_info");
             statement.executeUpdate("DROP TABLE IF EXISTS loaded_destination_objects");
             statement.executeUpdate("DROP TABLE IF EXISTS payments_raw");
@@ -178,6 +180,7 @@ public class DispatcherHandler implements RequestHandler<S3Event, Void> {
         String sourceKey,
         String sourceVersionId,
         String objectIdentity,
+        long pipelineId,
         SourceFileInfo sourceFileInfo
     ) {
         int processorCount = 0;
@@ -189,6 +192,7 @@ public class DispatcherHandler implements RequestHandler<S3Event, Void> {
                 destinationBucket,
                 sourceFileInfo.sourceETag(),
                 Objects.requireNonNull(objectIdentity, "S3 event must include a version ID or sequencer"),
+                pipelineId,
                 sourceFileInfo.headerEndByte(),
                 range.startByte(),
                 range.endExclusiveByte(),

@@ -1,0 +1,23 @@
+| function\_name | configured\_memory\_mb | count\(function\_name\) | min\(runtime\) | avg\(runtime\) | max\(runtime\) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| s3-cloud-trail-event-control-flow-dispatcher | 1769 | 1 | 132738 | 132738.0000 | 132738 |
+| s3-cloud-trail-event-control-flow-loader | 640 | 3000 | 772 | 8041.6453 | 27237 |
+| s3-cloud-trail-event-control-flow-processor | 640 | 30 | 29737 | 36156.0333 | 39177 |
+| s3-cloud-trail-event-control-flow-query | 1024 | 1 | 14432 | 14432.0000 | 14432 |
+
+
+##### Total pipeline execution time: 256279ms
+
+### Cloud Trail latency (ms)
+
+| min\(cloud\_trail\_latency\_ms\) | avg\(cloud\_trail\_latency\_ms\) | max\(cloud\_trail\_latency\_ms\) |
+| :--- | :--- | :--- |
+| 2977 | 24536.6783 | 90859 |
+
+### RDS Metrics
+
+![img.png](rds/3M/img.png)
+
+![img_1.png](rds/3M/img_1.png)
+
+![img_2.png](rds/3M/img_2.png)

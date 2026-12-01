@@ -1,5 +1,8 @@
 package com.passakornsdev.tlq.csv.load;
 
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+
 public final class LoadObjectKey {
     private static final String PREFIX = "converted/";
     private static final String BATCH_MARKER = "/batch-";
@@ -22,5 +25,10 @@ public final class LoadObjectKey {
             throw new IllegalArgumentException("Destination object has an invalid batch suffix: " + objectKey);
         }
         return objectKey.substring(0, batchMarker);
+    }
+
+    public static String batchUuid(String objectKey) {
+        runId(objectKey);
+        return UUID.nameUUIDFromBytes(objectKey.getBytes(StandardCharsets.UTF_8)).toString();
     }
 }

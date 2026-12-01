@@ -103,9 +103,13 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
         String bucket = objectEvent.bucket();
         String objectKey = objectEvent.objectKey();
         String runId = LoadObjectKey.runId(objectKey);
-        List<List<String>> content = readRecords(bucket, objectKey, objectEvent.versionId());
+        DestinationObject destinationObject = readRecords(bucket, objectKey, objectEvent.versionId());
+        List<List<String>> content = destinationObject.content();
         boolean loaded = repository.loadIfNew(objectKey, runId, content);
-        boolean queryTriggered = loaded && pipelineInfoRepository.markLatestFinishedAndShouldQuery();
+        boolean queryTriggered = pipelineInfoRepository.recordSuccessfulBatchAndShouldQuery(
+            destinationObject.pipelineId(),
+            LoadObjectKey.batchUuid(objectKey)
+        );
         if (queryTriggered) {
             invokeQuery();
         }
@@ -199,7 +203,7 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
         );
     }
 
-    private List<List<String>> readRecords(String bucket, String objectKey, String versionId) {
+    private DestinationObject readRecords(String bucket, String objectKey, String versionId) {
         GetObjectRequest.Builder request = GetObjectRequest.builder()
             .bucket(bucket)
             .key(objectKey);
@@ -212,6 +216,19 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
             if (payload == null || !payload.isObject()) {
                 throw new IllegalArgumentException("Destination JSON must be an object");
             }
+            String pipelineIdValue = input.response().metadata().get("pipeline-id");
+            if (pipelineIdValue == null || pipelineIdValue.isBlank()) {
+                throw new IllegalArgumentException("Destination object is missing pipeline-id metadata");
+            }
+            long pipelineId;
+            try {
+                pipelineId = Long.parseLong(pipelineIdValue);
+            } catch (NumberFormatException exception) {
+                throw new IllegalArgumentException("Destination object has an invalid pipeline-id metadata value", exception);
+            }
+            if (pipelineId <= 0) {
+                throw new IllegalArgumentException("Destination object pipeline ID must be positive");
+            }
             List<String> headers = readStringArray(payload.get("headers"), "headers");
             JsonNode contentNode = payload.get("content");
             if (contentNode == null || !contentNode.isArray()) {
@@ -222,7 +239,7 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
                 content.add(readStringArray(contentNode.get(index), "content row %d".formatted(index)));
             }
             BatchPayload batch = new BatchPayload(headers, content);
-            return batch.validatedContent();
+            return new DestinationObject(batch.validatedContent(), pipelineId);
         } catch (IOException exception) {
             throw new IllegalStateException(
                 "Unable to read destination object s3://%s/%s".formatted(bucket, objectKey),
@@ -262,5 +279,8 @@ public class LoadHandler implements RequestHandler<Map<String, Object>, Void> {
         String versionId,
         Instant eventTime
     ) {
+    }
+
+    private record DestinationObject(List<List<String>> content, long pipelineId) {
     }
 }

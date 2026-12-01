@@ -7,6 +7,7 @@ public record ProcessingRequest(
     String destinationBucket,
     String sourceETag,
     String objectIdentity,
+    long pipelineId,
     long headerEndByte,
     long startByte,
     long endExclusiveByte,

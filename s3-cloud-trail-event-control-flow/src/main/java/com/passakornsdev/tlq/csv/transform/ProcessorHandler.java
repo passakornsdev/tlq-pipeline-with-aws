@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -138,6 +139,7 @@ public class ProcessorHandler implements RequestHandler<ProcessingRequest, Void>
                     .bucket(request.destinationBucket())
                     .key(outputKey(request, batchIndex))
                     .contentType("application/json")
+                    .metadata(Map.of("pipeline-id", Long.toString(request.pipelineId())))
                     .build(),
                 RequestBody.fromBytes(body)
             );
@@ -155,6 +157,9 @@ public class ProcessorHandler implements RequestHandler<ProcessingRequest, Void>
             || request.destinationBucket() == null || request.destinationBucket().isBlank()
             || request.objectIdentity() == null || request.objectIdentity().isBlank()) {
             throw new IllegalArgumentException("Processing request must identify the source and destination objects");
+        }
+        if (request.pipelineId() <= 0) {
+            throw new IllegalArgumentException("Processing request pipeline ID must be positive");
         }
         if (request.headerEndByte() <= 0
             || request.startByte() < request.headerEndByte()

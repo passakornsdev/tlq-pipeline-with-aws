@@ -5,9 +5,6 @@
 | s3-sqs-event-control-flow-processor | 640 | 1 | 50363 | 50363.0000 | 50363 |
 | s3-sqs-event-control-flow-query | 1024 | 1 | 1754 | 1754.0000 | 1754 |
 
-
-`configured_memory_mb` reflects current Terraform allocations, not measured peak memory or necessarily the allocation used when this run was captured.
-
 ##### Total pipeline execution time: 65449ms
 
 ### Estimated Lambda cost (USD)
@@ -23,7 +20,7 @@ Estimate uses current configured memory, SAAF average runtime, x86\_64 in us-eas
 
 | min\(sqs\_latency\_ms\) | avg\(sqs\_latency\_ms\) | max\(sqs\_latency\_ms\) |
 | :--- | :--- | :--- |
-| 250 | 764.6900 | 5950 |
+| 58 | 94.8000 | 2141 |
 
 
 ### RDS Metrics
