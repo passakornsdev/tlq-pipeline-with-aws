@@ -15,11 +15,11 @@ Estimate uses current configured memory, SAAF average runtime, x86\_64 in us-eas
 | ---: | ---: | ---: |
 | $0.30888900 | $0.00060660 | $0.30949560 |
 
-### SQS latency (ms)
+### SQS latency ms (exclude cold start)
 
 | min\(sqs\_latency\_ms\) | avg\(sqs\_latency\_ms\) | max\(sqs\_latency\_ms\) |
 | :--- | :--- | :--- |
-| 52 | 88931.3750 | 231419 |
+| 52 | 95952.3124 | 231419 |
 
 ### RDS Metrics
 

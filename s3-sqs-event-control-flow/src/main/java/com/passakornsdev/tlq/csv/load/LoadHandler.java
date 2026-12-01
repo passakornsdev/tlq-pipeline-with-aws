@@ -89,10 +89,7 @@ public class LoadHandler implements RequestHandler<SQSEvent, Void> {
         context.getLogger().log(
             "Loader invocation started with %d SQS message(s).%n".formatted(event.getRecords().size())
         );
-        Object startTimeMetric = inspector.getAttribute("startTime");
-        if (!(startTimeMetric instanceof Number startTime)) {
-            throw new IllegalStateException("SAAF startTime is unavailable");
-        }
+        long startTime = (long)inspector.getAttribute("startTime");
         for (SQSEvent.SQSMessage message : event.getRecords()) {
             Long sqsSentAtMillis = optionalSqsAttribute(message, "SentTimestamp");
             if (sqsSentAtMillis == null) {
@@ -102,7 +99,7 @@ public class LoadHandler implements RequestHandler<SQSEvent, Void> {
                         .formatted(message.getMessageId())
                 );
             } else {
-                long sqsLatencyMillis = startTime.longValue() - sqsSentAtMillis;
+                long sqsLatencyMillis = startTime - sqsSentAtMillis;
                 inspector.addAttribute("sqsLatencyMs", sqsLatencyMillis);
                 context.getLogger().log(
                     "SQS message %s SAAF startTime minus send time: %d ms.%n"
