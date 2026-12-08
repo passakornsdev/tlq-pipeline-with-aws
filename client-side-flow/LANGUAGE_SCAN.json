@@ -1,0 +1,32 @@
+{
+  "status": "PASSED",
+  "hanOccurrences": [],
+  "englishDocumentation": true,
+  "escapedUnicodeFixtures": [
+    {
+      "path": "scripts/tests/test_tlq_client.py",
+      "line": 177,
+      "reason": "Unicode escapes preserve the original runtime test input while keeping source text readable in English."
+    },
+    {
+      "path": "scripts/tests/test_tlq_client.py",
+      "line": 274,
+      "reason": "Unicode escapes preserve the original runtime test input while keeping source text readable in English."
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CloudRoundReferenceTest.java",
+      "line": 87,
+      "reason": "Unicode escapes preserve the original runtime test input while keeping source text readable in English."
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CsvBatcherTest.java",
+      "line": 24,
+      "reason": "Unicode escapes preserve the original runtime test input while keeping source text readable in English."
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/TransformUrlHandlerTest.java",
+      "line": 24,
+      "reason": "Unicode escapes preserve the original runtime test input while keeping source text readable in English."
+    }
+  ]
+}
