@@ -8,6 +8,14 @@
 
 ##### Total pipeline execution time: 256279ms
 
+### Estimated Lambda cost (USD)
+
+Estimate uses configured memory, recorded average runtime, x86_64 in us-east-2, and on-demand rates of $0.0000166667 per GB-second plus $0.20 per million requests. It excludes free tier, discounts, and non-Lambda charges such as S3, RDS, and CloudWatch Logs.
+
+| compute cost | request cost | total Lambda cost |
+| ---: | ---: | ---: |
+| $0.26666308 | $0.00060640 | $0.26726948 |
+
 ### Cloud Trail latency ms (excluded cold start)
 
 | min\(cloud\_trail\_latency\_ms\) | avg\(cloud\_trail\_latency\_ms\) | max\(cloud\_trail\_latency\_ms\) |
